@@ -1,0 +1,1907 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أهلاً بعام 2027 | أحبكِ يا آية</title>
+
+    <!-- Google Fonts: Amiri (Poetic Serif) & Tajawal (Clean Modern UI) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* ==========================================================
+           CSS DESIGN TOKENS & BASE RESET
+        ========================================================== */
+        :root {
+            --bg-obsidian: #06070d;
+            --bg-velvet: #0d1021;
+            --bg-card: rgba(14, 18, 38, 0.68);
+            --gold: #d4af37;
+            --gold-light: #f5e6a3;
+            --gold-dark: #9e7c1c;
+            --rose-gold: #e8b8a8;
+            --pearl: #fff9e6;
+            --border-gold: rgba(212, 175, 55, 0.28);
+            --border-gold-bright: rgba(245, 230, 163, 0.6);
+            --font-poetic: 'Amiri', Georgia, serif;
+            --font-ui: 'Tajawal', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            background-color: var(--bg-obsidian);
+            color: var(--gold-light);
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: var(--font-ui);
+            background: radial-gradient(circle at 50% -10%, #171d3d 0%, var(--bg-velvet) 38%, var(--bg-obsidian) 78%, #030408 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            line-height: 1.6;
+        }
+
+        body.intro-locked {
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        ::selection {
+            background: rgba(212, 175, 55, 0.32);
+            color: var(--pearl);
+        }
+
+        /* Custom Minimal Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg-obsidian); }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, var(--gold-dark), var(--gold), var(--gold-light));
+            border-radius: 9999px;
+        }
+
+        /* Top Scroll Progress Line */
+        #scrollProgress {
+            position: fixed;
+            top: 0;
+            right: 0;
+            height: 3px;
+            width: 0%;
+            background: linear-gradient(90deg, var(--gold-dark), var(--rose-gold), var(--gold-light), var(--gold));
+            box-shadow: 0 0 14px rgba(245, 230, 163, 0.8);
+            z-index: 120;
+            transition: width 0.08s linear;
+        }
+
+        /* Canvases */
+        #bokehCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        #fireworksCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        /* Ambient Orbs */
+        .ambient-orb {
+            position: fixed;
+            border-radius: 9999px;
+            filter: blur(65px);
+            pointer-events: none;
+            z-index: 0;
+            animation: orbDrift 11s ease-in-out infinite alternate;
+        }
+
+        .orb-1 {
+            width: min(65vw, 620px);
+            height: min(65vw, 620px);
+            top: -160px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.14) 0%, transparent 70%);
+        }
+
+        .orb-2 {
+            width: min(50vw, 460px);
+            height: min(50vw, 460px);
+            top: 48%;
+            right: -120px;
+            background: radial-gradient(circle, rgba(232, 184, 168, 0.1) 0%, transparent 70%);
+            animation-delay: -4s;
+        }
+
+        .orb-3 {
+            width: min(50vw, 460px);
+            height: min(50vw, 460px);
+            bottom: -100px;
+            left: -120px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.11) 0%, transparent 70%);
+            animation-delay: -7s;
+        }
+
+        @keyframes orbDrift {
+            0% { transform: translateY(0) scale(1); opacity: 0.7; }
+            100% { transform: translateY(-22px) scale(1.1); opacity: 1; }
+        }
+
+        /* ==========================================================
+           TYPOGRAPHY & SHARED LUXURY COMPONENTS
+        ========================================================== */
+        .gold-shimmer {
+            background: linear-gradient(120deg, var(--gold-dark) 0%, var(--gold-light) 28%, var(--rose-gold) 48%, var(--gold) 68%, var(--gold-light) 86%, var(--gold-dark) 100%);
+            background-size: 240% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: shimmerSlide 7.5s linear infinite;
+        }
+
+        @keyframes shimmerSlide {
+            to { background-position: 240% center; }
+        }
+
+        .royal-card {
+            background: linear-gradient(155deg, rgba(18, 24, 52, 0.72) 0%, rgba(6, 7, 13, 0.88) 100%);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid var(--border-gold);
+            box-shadow: 0 28px 65px -18px rgba(0, 0, 0, 0.82), inset 0 1px 0 0 rgba(245, 230, 163, 0.14);
+            border-radius: 26px;
+            position: relative;
+        }
+
+        .btn-gold {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 15px 34px;
+            border: none;
+            border-radius: 9999px;
+            background: linear-gradient(135deg, var(--gold-dark) 0%, var(--gold) 45%, var(--gold-light) 80%, var(--rose-gold) 100%);
+            background-size: 210% auto;
+            color: var(--bg-obsidian);
+            font-family: var(--font-ui);
+            font-weight: 700;
+            font-size: 1.05rem;
+            cursor: pointer;
+            box-shadow: 0 12px 34px -6px rgba(212, 175, 55, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-position 0.5s ease, box-shadow 0.35s ease;
+        }
+
+        .btn-gold:hover {
+            background-position: right center;
+            transform: translateY(-2px);
+            box-shadow: 0 16px 42px -6px rgba(245, 230, 163, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+        }
+
+        .btn-gold:active {
+            transform: translateY(0);
+        }
+
+        /* Geometric Divider */
+        .geo-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            width: min(260px, 75%);
+            margin: 18px auto;
+        }
+
+        .geo-divider .line {
+            flex: 1;
+            height: 1px;
+        }
+
+        .geo-divider .line.right {
+            background: linear-gradient(to left, var(--gold), transparent);
+        }
+
+        .geo-divider .line.left {
+            background: linear-gradient(to right, var(--gold), transparent);
+        }
+
+        /* Subtle CSS Sparkle Dots */
+        .sparkle-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--gold-light);
+            box-shadow: 0 0 12px var(--gold), 0 0 24px rgba(245, 230, 163, 0.6);
+            animation: sparklePulse 2.6s ease-in-out infinite;
+        }
+
+        @keyframes sparklePulse {
+            0%, 100% { transform: scale(0.75); opacity: 0.45; }
+            50% { transform: scale(1.25); opacity: 1; }
+        }
+
+        /* ==========================================================
+           1. FULL-SCREEN 2027 GIFT BOX INTRO
+        ========================================================== */
+        #giftOverlay {
+            position: fixed;
+            inset: 0;
+            z-index: 95;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            text-align: center;
+            background: radial-gradient(circle at 50% 45%, rgba(20, 26, 58, 0.98) 0%, rgba(6, 7, 13, 0.99) 70%);
+            transition: opacity 1s cubic-bezier(0.22, 1, 0.36, 1), visibility 1s ease;
+        }
+
+        #giftOverlay.is-hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .intro-halo {
+            position: absolute;
+            width: min(72vw, 380px);
+            height: min(72vw, 380px);
+            border-radius: 50%;
+            border: 1px dashed rgba(212, 175, 55, 0.2);
+            animation: slowRotate 28s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes slowRotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .gift-stage {
+            position: relative;
+            cursor: pointer;
+            margin-bottom: 34px;
+            animation: gentleFloat 4.2s ease-in-out infinite;
+            transition: transform 0.35s ease;
+        }
+
+        .gift-stage:hover {
+            transform: scale(1.04);
+        }
+
+        @keyframes gentleFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .gift-core-glow {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 120px;
+            height: 120px;
+            transform: translate(-50%, -50%) scale(0.5);
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 249, 230, 0.95) 0%, rgba(212, 175, 55, 0.5) 45%, transparent 72%);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.8s ease, transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .gift-lid-group {
+            transform-origin: 35px 88px;
+            transition: transform 0.95s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.85s ease;
+        }
+
+        #giftOverlay.is-opening .gift-stage {
+            animation: none;
+        }
+
+        #giftOverlay.is-opening .gift-lid-group {
+            transform: translate(-42px, -118px) rotate(-36deg) scale(1.06);
+            opacity: 0;
+        }
+
+        #giftOverlay.is-opening .gift-core-glow {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(3.4);
+        }
+
+        .gift-svg {
+            width: min(56vw, 220px);
+            height: auto;
+            overflow: visible;
+            filter: drop-shadow(0 24px 48px rgba(212, 175, 55, 0.32));
+        }
+
+        .intro-eyebrow {
+            font-family: var(--font-poetic);
+            font-size: 1.25rem;
+            color: rgba(245, 230, 163, 0.85);
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        .intro-title {
+            font-family: var(--font-poetic);
+            font-size: clamp(2.4rem, 7vw, 3.6rem);
+            font-weight: 700;
+            margin-bottom: 28px;
+            line-height: 1.25;
+        }
+
+        /* ==========================================================
+           2. MAIN CONTENT & HERO SECTION
+        ========================================================== */
+        #mainSite {
+            position: relative;
+            z-index: 10;
+            opacity: 0;
+            transition: opacity 1.1s ease;
+        }
+
+        #mainSite.is-revealed {
+            opacity: 1;
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 72px 20px 64px;
+            text-align: center;
+        }
+
+        .hero-crown {
+            width: 68px;
+            height: 68px;
+            margin-bottom: 22px;
+            filter: drop-shadow(0 0 24px rgba(212, 175, 55, 0.45));
+        }
+
+        .hero-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 7px 20px;
+            border-radius: 9999px;
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            background: rgba(13, 16, 33, 0.72);
+            backdrop-filter: blur(10px);
+            font-size: 0.9rem;
+            color: var(--gold-light);
+            margin-bottom: 20px;
+        }
+
+        .hero-title {
+            font-family: var(--font-poetic);
+            font-size: clamp(2.8rem, 8vw, 5.4rem);
+            font-weight: 700;
+            line-height: 1.22;
+            margin-bottom: 14px;
+        }
+
+        .hero-subtitle {
+            font-family: var(--font-poetic);
+            font-style: italic;
+            font-size: clamp(1.3rem, 3.6vw, 1.95rem);
+            color: rgba(245, 230, 163, 0.9);
+            max-width: 680px;
+            margin-bottom: 34px;
+        }
+
+        /* Live 2027 Countdown / Celebration Banner */
+        .countdown-card {
+            width: 100%;
+            max-width: 580px;
+            padding: 22px 24px;
+            margin-bottom: 38px;
+            border-radius: 22px;
+            background: linear-gradient(145deg, rgba(19, 25, 54, 0.78), rgba(6, 7, 13, 0.88));
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            box-shadow: 0 18px 45px -12px rgba(0, 0, 0, 0.75);
+        }
+
+        .countdown-label {
+            font-size: 0.9rem;
+            color: rgba(232, 184, 168, 0.92);
+            margin-bottom: 14px;
+            font-weight: 500;
+        }
+
+        .countdown-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            direction: ltr;
+        }
+
+        .time-unit {
+            background: rgba(6, 7, 13, 0.65);
+            border: 1px solid rgba(212, 175, 55, 0.22);
+            border-radius: 14px;
+            padding: 12px 6px;
+        }
+
+        .time-value {
+            font-family: var(--font-poetic);
+            font-size: clamp(1.7rem, 5vw, 2.5rem);
+            font-weight: 700;
+            color: var(--gold-light);
+            line-height: 1.1;
+        }
+
+        .time-name {
+            font-size: 0.78rem;
+            color: rgba(245, 230, 163, 0.68);
+            margin-top: 4px;
+        }
+
+        .celebration-banner {
+            display: none;
+            padding: 12px 10px;
+        }
+
+        .celebration-banner.active {
+            display: block;
+            animation: fadeInUp 0.9s ease forwards;
+        }
+
+        .celebration-banner h3 {
+            font-family: var(--font-poetic);
+            font-size: clamp(1.65rem, 4.5vw, 2.3rem);
+            font-weight: 700;
+        }
+
+        .celebration-banner p {
+            margin-top: 6px;
+            color: rgba(232, 184, 168, 0.92);
+            font-size: 0.95rem;
+        }
+
+        /* ==========================================================
+           3. SCROLL-REACTIVE POETIC LETTER
+        ========================================================== */
+        .section-wrap {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 64px 20px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .section-eyebrow {
+            display: inline-block;
+            font-size: 0.88rem;
+            color: var(--rose-gold);
+            letter-spacing: 0.6px;
+            margin-bottom: 8px;
+        }
+
+        .section-title {
+            font-family: var(--font-poetic);
+            font-size: clamp(2.1rem, 5.5vw, 3.2rem);
+            font-weight: 700;
+            line-height: 1.25;
+        }
+
+        .letter-card {
+            padding: clamp(28px, 6vw, 64px);
+            overflow: hidden;
+        }
+
+        .corner {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            border-color: rgba(212, 175, 55, 0.68);
+            pointer-events: none;
+        }
+
+        .corner-tr { top: 18px; right: 18px; border-top: 2px solid; border-right: 2px solid; border-top-right-radius: 10px; }
+        .corner-tl { top: 18px; left: 18px; border-top: 2px solid; border-left: 2px solid; border-top-left-radius: 10px; }
+        .corner-br { bottom: 18px; right: 18px; border-bottom: 2px solid; border-right: 2px solid; border-bottom-right-radius: 10px; }
+        .corner-bl { bottom: 18px; left: 18px; border-bottom: 2px solid; border-left: 2px solid; border-bottom-left-radius: 10px; }
+
+        .letter-top-mark {
+            text-align: center;
+            margin-bottom: 36px;
+        }
+
+        .letter-top-mark h3 {
+            font-family: var(--font-poetic);
+            font-size: clamp(1.55rem, 4vw, 2.15rem);
+            color: var(--gold);
+            margin-top: 10px;
+        }
+
+        .letter-body {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* Cinematic Scroll-Reactive Paragraphs */
+        .letter-p {
+            font-family: var(--font-poetic);
+            font-size: clamp(1.22rem, 2.9vw, 1.56rem);
+            line-height: 2.18;
+            color: rgba(245, 230, 163, 0.42);
+            padding: 16px 22px;
+            border-right: 2px solid rgba(212, 175, 55, 0.12);
+            border-left: 2px solid transparent;
+            border-radius: 14px;
+            transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), color 0.75s ease, border-color 0.75s ease, background 0.75s ease, box-shadow 0.75s ease;
+            opacity: 0.42;
+            transform: translateY(20px);
+        }
+
+        .letter-p.is-revealed {
+            transform: translateY(0);
+        }
+
+        .letter-p.is-active {
+            opacity: 1;
+            color: var(--pearl);
+            border-right-color: var(--gold);
+            border-left-color: rgba(232, 184, 168, 0.32);
+            background: linear-gradient(90deg, rgba(232, 184, 168, 0.04) 0%, rgba(212, 175, 55, 0.09) 100%);
+            box-shadow: 0 12px 30px -18px rgba(212, 175, 55, 0.32);
+        }
+
+        .letter-p .highlight {
+            color: var(--gold);
+            font-weight: 700;
+        }
+
+        .letter-signature {
+            margin-top: 44px;
+            padding-top: 28px;
+            border-top: 1px solid rgba(212, 175, 55, 0.22);
+            text-align: center;
+        }
+
+        .letter-signature .date-tag {
+            display: inline-block;
+            font-family: var(--font-poetic);
+            font-size: 1.15rem;
+            color: rgba(232, 184, 168, 0.85);
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+
+        .letter-signature .sign-name {
+            font-family: var(--font-poetic);
+            font-size: clamp(1.7rem, 4.2vw, 2.35rem);
+            font-weight: 700;
+        }
+
+        /* ==========================================================
+           4. 2027 WISHES & QUALITIES GALLERY
+        ========================================================== */
+        .wishes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 22px;
+        }
+
+        .wish-card {
+            padding: 30px 22px;
+            text-align: center;
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.45s ease, box-shadow 0.45s ease;
+            transform-style: preserve-3d;
+            overflow: hidden;
+        }
+
+        .wish-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 50% 0%, rgba(245, 230, 163, 0.14) 0%, transparent 65%);
+            opacity: 0;
+            transition: opacity 0.45s ease;
+            pointer-events: none;
+        }
+
+        .wish-card:hover {
+            transform: translateY(-7px);
+            border-color: var(--border-gold-bright);
+            box-shadow: 0 22px 48px -12px rgba(212, 175, 55, 0.24), 0 0 26px rgba(212, 175, 55, 0.09);
+        }
+
+        .wish-card:hover::before {
+            opacity: 1;
+        }
+
+        .wish-icon {
+            width: 58px;
+            height: 58px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.34);
+            color: var(--gold-light);
+            box-shadow: 0 0 22px rgba(212, 175, 55, 0.18);
+        }
+
+        .wish-icon svg {
+            width: 28px;
+            height: 28px;
+        }
+
+        .wish-card h3 {
+            font-family: var(--font-poetic);
+            font-size: 1.55rem;
+            font-weight: 700;
+            color: var(--gold-light);
+            margin-bottom: 10px;
+        }
+
+        .wish-card p {
+            font-size: 0.94rem;
+            color: rgba(245, 230, 163, 0.74);
+            line-height: 1.75;
+        }
+
+        /* ==========================================================
+           5. CLOSING INTERACTIVE 2027 CELEBRATION
+        ========================================================== */
+        .closing-card {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: clamp(34px, 6vw, 56px);
+            text-align: center;
+            border-color: rgba(212, 175, 55, 0.42);
+        }
+
+        .closing-card p {
+            font-family: var(--font-poetic);
+            font-size: clamp(1.3rem, 3.2vw, 1.7rem);
+            line-height: 1.95;
+            color: rgba(245, 230, 163, 0.9);
+            margin: 18px auto 32px;
+            max-width: 620px;
+            transition: opacity 0.4s ease;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 36px 20px 104px;
+            border-top: 1px solid rgba(212, 175, 55, 0.14);
+            color: rgba(245, 230, 163, 0.58);
+            font-size: 0.9rem;
+        }
+
+        footer span {
+            color: var(--gold);
+            font-family: var(--font-poetic);
+            font-size: 1.15rem;
+        }
+
+        /* ==========================================================
+           6. FLOATING GLASSMORPHIC MUSIC CONTROLLER (NO UPLOAD)
+        ========================================================== */
+        #musicController {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            z-index: 80;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 9px 14px 9px 12px;
+            border-radius: 9999px;
+            background: rgba(11, 15, 32, 0.8);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(212, 175, 55, 0.38);
+            box-shadow: 0 18px 42px rgba(0, 0, 0, 0.82);
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(18px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        #musicController.is-visible {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0);
+        }
+
+        .ctrl-btn {
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.25s ease, border-color 0.25s ease;
+        }
+
+        .ctrl-btn:hover {
+            transform: scale(1.07);
+        }
+
+        #playPauseBtn {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--gold-dark));
+            color: var(--bg-obsidian);
+            box-shadow: 0 0 16px rgba(212, 175, 55, 0.42);
+        }
+
+        #muteBtn {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: transparent;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            color: var(--gold-light);
+        }
+
+        .music-meta {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding-inline: 2px;
+        }
+
+        .music-label {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--gold-light);
+            white-space: nowrap;
+        }
+
+        .equalizer {
+            display: flex;
+            align-items: flex-end;
+            gap: 2.5px;
+            height: 16px;
+        }
+
+        .eq-bar {
+            width: 3px;
+            height: 4px;
+            border-radius: 9999px;
+            background: linear-gradient(to top, var(--gold-dark), var(--gold-light));
+            transition: height 0.25s ease;
+        }
+
+        .equalizer.is-playing .eq-bar:nth-child(1) { animation: eqBounce 0.85s ease-in-out infinite; }
+        .equalizer.is-playing .eq-bar:nth-child(2) { animation: eqBounce 0.55s ease-in-out infinite 0.14s; }
+        .equalizer.is-playing .eq-bar:nth-child(3) { animation: eqBounce 1.05s ease-in-out infinite 0.28s; }
+        .equalizer.is-playing .eq-bar:nth-child(4) { animation: eqBounce 0.72s ease-in-out infinite 0.4s; }
+
+        @keyframes eqBounce {
+            0%, 100% { height: 4px; }
+            50% { height: 16px; }
+        }
+
+        /* Scroll Reveal Utility */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.is-revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        
+        /* ==========================================================
+           INTERACTIVE CONNECT-THE-DOTS STAR HEART (ربط النجوم لصنع قلب)
+        ========================================================== */
+        .star-heart-card {
+            padding: clamp(28px, 5vw, 48px) 20px;
+            text-align: center;
+            overflow: hidden;
+            border-color: rgba(232, 184, 168, 0.45);
+        }
+
+        .star-heart-stage {
+            position: relative;
+            width: 100%;
+            max-width: 520px;
+            height: 410px;
+            margin: 10px auto 16px;
+            border-radius: 22px;
+            background: radial-gradient(circle at 50% 48%, rgba(232, 184, 168, 0.08) 0%, rgba(6, 7, 13, 0.55) 75%);
+            border: 1px solid rgba(212, 175, 55, 0.22);
+            overflow: hidden;
+            touch-action: manipulation;
+        }
+
+        #connectHeartCanvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+            cursor: pointer;
+        }
+
+        .love-word-popup {
+            position: absolute;
+            pointer-events: none;
+            transform: translate(-50%, -50%) scale(0.75);
+            font-family: var(--font-poetic);
+            font-size: clamp(1.15rem, 3vw, 1.55rem);
+            font-weight: 700;
+            color: var(--pearl);
+            text-shadow: 0 0 14px rgba(212, 175, 55, 0.95), 0 0 28px rgba(232, 184, 168, 0.75);
+            opacity: 0;
+            white-space: nowrap;
+            animation: loveWordFloat 1.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            z-index: 5;
+        }
+
+        @keyframes loveWordFloat {
+            0% {
+                opacity: 0;
+                transform: translate(-50%, -30%) scale(0.65);
+            }
+            20% {
+                opacity: 1;
+                transform: translate(-50%, -65%) scale(1.08);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(-50%, -155%) scale(0.95);
+            }
+        }
+
+        .star-heart-status {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-top: 6px;
+        }
+
+        .star-heart-caption {
+            font-family: var(--font-poetic);
+            font-size: clamp(1.35rem, 3.2vw, 1.85rem);
+            color: var(--pearl);
+            min-height: 2.2rem;
+            transition: all 0.35s ease;
+        }
+
+        .star-progress-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 16px;
+            border-radius: 9999px;
+            background: rgba(212, 175, 55, 0.12);
+            border: 1px solid rgba(212, 175, 55, 0.36);
+            font-size: 0.9rem;
+            color: var(--gold-light);
+        }
+
+        .reset-heart-btn {
+            margin-top: 14px;
+            padding: 9px 22px;
+            border-radius: 9999px;
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            background: rgba(13, 16, 33, 0.8);
+            color: var(--gold-light);
+            font-family: var(--font-ui);
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+        }
+
+        .reset-heart-btn:hover {
+            transform: translateY(-1px);
+            border-color: var(--gold-light);
+            background: rgba(212, 175, 55, 0.16);
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 640px) {
+            .countdown-grid { gap: 8px; }
+            .time-unit { padding: 10px 4px; }
+            #musicController {
+                left: 50%;
+                transform: translate(-50%, 18px);
+                bottom: 16px;
+            }
+            #musicController.is-visible {
+                transform: translate(-50%, 0);
+            }
+            .letter-p {
+                padding: 14px 16px;
+                line-height: 2.05;
+            }
+        }
+    </style>
+</head>
+<body class="intro-locked">
+
+    <!-- Scroll Progress Bar -->
+    <div id="scrollProgress"></div>
+
+    <!-- Ambient Stardust & Bokeh Canvas -->
+    <canvas id="bokehCanvas"></canvas>
+
+    <!-- Fireworks & Sparks Celebration Canvas -->
+    <canvas id="fireworksCanvas"></canvas>
+
+    <!-- Ambient Gradient Orbs -->
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-orb orb-3"></div>
+
+    <!-- ==========================================================
+         1. INTERACTIVE 2027 OPENING GIFT BOX OVERLAY
+    ========================================================== -->
+    <div id="giftOverlay" role="dialog" aria-label="هدية استقبال عام 2027 لآية">
+        <div class="intro-halo"></div>
+
+        <div class="gift-stage" id="giftBoxTrigger" aria-label="افتحي الهدية">
+            <div class="gift-core-glow"></div>
+            <svg class="gift-svg" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="boxNavy" x1="35" y1="95" x2="185" y2="190" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#1a224a"/>
+                        <stop offset="100%" stop-color="#070a18"/>
+                    </linearGradient>
+                    <linearGradient id="ribbonGold" x1="0" y1="0" x2="220" y2="220" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#f5e6a3"/>
+                        <stop offset="48%" stop-color="#d4af37"/>
+                        <stop offset="100%" stop-color="#9e7c1c"/>
+                    </linearGradient>
+                    <linearGradient id="emblemGrad" x1="78" y1="120" x2="142" y2="162" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#fff9e6"/>
+                        <stop offset="100%" stop-color="#d4af37"/>
+                    </linearGradient>
+                </defs>
+
+                <!-- Box Base -->
+                <rect x="38" y="98" width="144" height="90" rx="12" fill="url(#boxNavy)" stroke="url(#ribbonGold)" stroke-width="2.4"/>
+                <!-- Vertical Ribbon -->
+                <rect x="97" y="98" width="26" height="90" fill="url(#ribbonGold)" opacity="0.28"/>
+                <line x1="40" y1="101" x2="180" y2="101" stroke="#f5e6a3" stroke-width="1" opacity="0.45"/>
+
+                <!-- Glowing 2027 Seal Emblem -->
+                <rect x="74" y="124" width="72" height="36" rx="18" fill="#090c1c" stroke="url(#ribbonGold)" stroke-width="1.8"/>
+                <text x="110" y="148" text-anchor="middle" fill="url(#emblemGrad)" font-family="Amiri, serif" font-size="22" font-weight="700" letter-spacing="1.5">2027</text>
+
+                <!-- Gift Lid Group (Animates Up & Away) -->
+                <g class="gift-lid-group">
+                    <!-- Ribbon Bow Loops -->
+                    <path d="M110 70C90 36 52 40 62 62C68 74 96 72 110 70Z" fill="url(#ribbonGold)" stroke="#f5e6a3" stroke-width="1.2"/>
+                    <path d="M110 70C130 36 168 40 158 62C152 74 124 72 110 70Z" fill="url(#ribbonGold)" stroke="#f5e6a3" stroke-width="1.2"/>
+                    <circle cx="110" cy="68" r="9" fill="#f5e6a3" stroke="#9e7c1c" stroke-width="1.6"/>
+                    <!-- Lid Body -->
+                    <rect x="26" y="70" width="168" height="30" rx="9" fill="url(#boxNavy)" stroke="url(#ribbonGold)" stroke-width="2.5"/>
+                    <rect x="97" y="70" width="26" height="30" fill="url(#ribbonGold)"/>
+                </g>
+            </svg>
+        </div>
+
+        <p class="intro-eyebrow">بمناسبة استقبال عامنا الجديد</p>
+        <h2 class="intro-title gold-shimmer">إلى آية • 2027</h2>
+
+        <button id="openGiftBtn" class="btn-gold">
+            <span>افتحي هدية 2027</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M13 5l7 7-7 7M5 5l7 7-7 7"/>
+            </svg>
+        </button>
+    </div>
+
+    <!-- ==========================================================
+         2. MAIN TRIBUTE WEBSITE
+    ========================================================== -->
+    <div id="mainSite">
+
+        <!-- HERO SECTION -->
+        <header class="hero">
+            <!-- Minimalist Golden Crown SVG -->
+            <svg class="hero-crown" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                <defs>
+                    <linearGradient id="crownG" x1="10" y1="12" x2="54" y2="52" gradientUnits="userSpaceOnUse">
+                        <stop stop-color="#f5e6a3"/>
+                        <stop offset="0.55" stop-color="#d4af37"/>
+                        <stop offset="1" stop-color="#9e7c1c"/>
+                    </linearGradient>
+                </defs>
+                <path d="M10 46L14 20L26 32L32 14L38 32L50 20L54 46H10Z" fill="url(#crownG)" stroke="#f5e6a3" stroke-width="1.3" stroke-linejoin="round"/>
+                <circle cx="14" cy="17" r="2.6" fill="#f5e6a3"/>
+                <circle cx="32" cy="11" r="3.2" fill="#f5e6a3"/>
+                <circle cx="50" cy="17" r="2.6" fill="#f5e6a3"/>
+                <rect x="12" y="49" width="40" height="3.5" rx="1.75" fill="url(#crownG)"/>
+            </svg>
+
+            <div class="hero-pill">
+                <span class="sparkle-dot"></span>
+                <span>عامٌ جديدٌ يبدأُ بحبكِ</span>
+                <span class="sparkle-dot"></span>
+            </div>
+
+            <h1 class="hero-title gold-shimmer">أحبكِ يا آية.. أهلاً بعام 2027</h1>
+
+            <div class="geo-divider">
+                <span class="line right"></span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="#d4af37">
+                    <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/>
+                </svg>
+                <span class="line left"></span>
+            </div>
+
+            <p class="hero-subtitle">بداية سنة جديدة.. وأجملُ قدرٍ فيها أنني أحبكِ يا آية</p>
+
+            <!-- Live Countdown to 2027 / Automatic Midnight Celebration Banner -->
+            <div class="countdown-card" id="countdownContainer">
+                <div id="countdownActive">
+                    <p class="countdown-label">الوقت المتبقي على أول لحظة في عام 2027</p>
+                    <div class="countdown-grid">
+                        <div class="time-unit">
+                            <div class="time-value" id="cdDays">00</div>
+                            <div class="time-name">يوم</div>
+                        </div>
+                        <div class="time-unit">
+                            <div class="time-value" id="cdHours">00</div>
+                            <div class="time-name">ساعة</div>
+                        </div>
+                        <div class="time-unit">
+                            <div class="time-value" id="cdMinutes">00</div>
+                            <div class="time-name">دقيقة</div>
+                        </div>
+                        <div class="time-unit">
+                            <div class="time-value" id="cdSeconds">00</div>
+                            <div class="time-name">ثانية</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="celebration-banner" id="celebrationBanner">
+                    <h3 class="gold-shimmer">كل عام وأنتِ بخير يا آية - 2027</h3>
+                    <p>أشرقَ عامٌ جديدٌ وأنتِ فيه أجملُ النِّعم وأصدقُ الأماني</p>
+                </div>
+            </div>
+
+            <button id="scrollToLetterBtn" class="btn-gold">
+                <span>اقرئي رسالة 2027</span>
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 5v14M5 12l7 7 7-7"/>
+                </svg>
+            </button>
+        </header>
+
+        <!-- MAIN SECTIONS -->
+        <main>
+            <!-- ==========================================
+                 LONG EMOTIONAL SCROLL-REACTIVE LETTER
+            ========================================== -->
+            <section class="section-wrap" id="letterSection">
+                <div class="section-header reveal">
+                    <span class="section-eyebrow">سطورٌ كُتبتْ بصدقٍ لاستقبال العام الجديد</span>
+                    <h2 class="section-title gold-shimmer">رسالةُ عام 2027 إلى آية</h2>
+                    <div class="geo-divider">
+                        <span class="line right"></span>
+                        <span class="sparkle-dot"></span>
+                        <span class="line left"></span>
+                    </div>
+                </div>
+
+                <article class="royal-card letter-card">
+                    <div class="corner corner-tr"></div>
+                    <div class="corner corner-tl"></div>
+                    <div class="corner corner-br"></div>
+                    <div class="corner corner-bl"></div>
+
+                    <div class="letter-top-mark reveal">
+                        <svg width="34" height="34" viewBox="0 0 24 24" fill="#d4af37">
+                            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                        </svg>
+                        <h3>إلى حبيبتي آية.. نبض قلبي وأجمل بداياتي في 2027</h3>
+                    </div>
+
+                    <div class="letter-body">
+                        <p class="letter-p">
+                            ونحن نقفُ على أعتابِ عامٍ جديدٍ يُطِلُّ علينا بهدوء، أردتُ أن تكونَ أولُ الكلماتِ التي تسبقُ عقاربَ الساعةِ إلى <span class="highlight">عام 2027</span> مُوجَّهةً إليكِ وحدَكِ يا حبيبتي <span class="highlight">آية</span>. <span class="highlight">أحبكِ</span> أكثرَ مما تتّسعُ لهُ الحروفُ والسطور، ولا أطلبُ من هذا العامِ سوى أن يُبقيكِ بقربي، سالمةً، سعيدةً، ومُطمئنةً كما يستحقُّ قلبُكِ الجميل.
+                        </p>
+
+                        <p class="letter-p">
+                            مضى عامٌ بكلِّ ما فيه من لحظاتٍ وتفاصيل، لكنَّ أجملَ ما عبرَ معي من ذلك العامِ إلى هذا العامِ هو أنتِ.. حبُّكِ الذي غيّرَ طعمَ الأيامِ وجعلَ كلَّ لحظةٍ عاديةٍ تبدو كعيد. <span class="highlight">أحبكِ</span> في هدوئكِ، في ضحكتكِ، في تفاصيلكِ الصغيرةِ التي لا يلاحظُها غيري، وفي كلِّ مرّةٍ يُذكَرُ فيها اسمُكِ فيبتسمُ قلبي من تلقاءِ نفسه.
+                        </p>
+
+                        <p class="letter-p">
+                            في عام <span class="highlight">2027</span>، أعدُكِ أن أظلَّ أحبكِ بصدقٍ أكبر، وأن أكونَ دائمًا السندَ والأمانَ لقلبِكِ. أتمنّى لكِ سلامًا داخليًّا لا يُعكِّرُهُ شيء، وراحةً تسكنُ تفاصيلَ يومِكِ، وصحةً تملأُ خطواتِكِ عافيةً، وقلبًا لا يعرفُ للحزنِ طريقًا أبدًا.
+                        </p>
+
+                        <p class="letter-p">
+                            أرجو من اللهِ في هذا العامِ الجديدِ أن تتحققَ كلُّ أحلامِكِ وأمنياتِكِ، وأن تجمعَنا الأيامُ على خيرٍ وفرحٍ لا ينقطع. <span class="highlight">أحبكِ يا آية</span> لأنكِ الوطنُ الذي أرتاحُ فيه، والحكايةُ التي لا أريدُ لها نهايةً، والنجمةُ التي تُضيءُ سمائي في كلِّ حين.
+                        </p>
+
+                        <p class="letter-p">
+                            كلُّ عامٍ وأنتِ حبيبتي، وكلُّ عامٍ وأنا <span class="highlight">أحبكِ</span> أكثرَ من العامِ الذي قبله. أهلاً بعام <span class="highlight">2027</span> وأنتِ فيه أجملُ النِّعم، وأصدقُ الأماني، وأغلى ما في قلبي.
+                        </p>
+                    </div>
+
+                    <div class="letter-signature reveal">
+                        <span class="date-tag">01 . 01 . 2027</span>
+                        <div class="sign-name gold-shimmer">أحبكِ دائمًا وأبدًا.. إلى آية</div>
+                    </div>
+                </article>
+            </section>
+
+            <!-- ==========================================
+                 2027 WISHES & QUALITIES GALLERY
+            ========================================== -->
+            <section class="section-wrap">
+                <div class="section-header reveal">
+                    <span class="section-eyebrow">دعواتٌ وأمنياتٌ ترافقكِ طوال السنة</span>
+                    <h2 class="section-title gold-shimmer">أمنيات 2027 لآية</h2>
+                    <div class="geo-divider">
+                        <span class="line right"></span>
+                        <span class="sparkle-dot"></span>
+                        <span class="line left"></span>
+                    </div>
+                </div>
+
+                <div class="wishes-grid">
+                    <!-- Wish 1 -->
+                    <div class="royal-card wish-card reveal">
+                        <div class="wish-icon">
+                            <!-- Crescent & Star SVG -->
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                                <path d="M17 5l.8 1.6L19.5 7.4l-1.7.8L17 9.8l-.8-1.6-1.7-.8 1.7-.8L17 5z"/>
+                            </svg>
+                        </div>
+                        <h3>عام السلام والطمأنينة</h3>
+                        <p>أيامٌ هادئةُ الملامح، تسكنها السكينةُ وراحةُ البال في كل صباحٍ ومساء.</p>
+                    </div>
+
+                    <!-- Wish 2 -->
+                    <div class="royal-card wish-card reveal">
+                        <div class="wish-icon">
+                            <!-- Compass SVG -->
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="9"/>
+                                <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>
+                            </svg>
+                        </div>
+                        <h3>تحقيق الأحلام الكبيرة</h3>
+                        <p>طرقٌ ممهّدةٌ بالتوفيق تقودكِ إلى كلّ حلمٍ انتظرتِه بقلبٍ صادق.</p>
+                    </div>
+
+                    <!-- Wish 3 -->
+                    <div class="royal-card wish-card reveal">
+                        <div class="wish-icon">
+                            <!-- Crown SVG -->
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M3 17l2-9 5 4 2-6 2 6 5-4 2 9H3z"/>
+                                <line x1="4" y1="20" x2="20" y2="20"/>
+                            </svg>
+                        </div>
+                        <h3>ابتسامة لا تنطفئ</h3>
+                        <p>فرحٌ صادقٌ يلازمكِ، وبريقُ ضحكةٍ يضيءُ الأيامَ ويبدّدُ كل تعب.</p>
+                    </div>
+
+                    <!-- Wish 4 -->
+                    <div class="royal-card wish-card reveal">
+                        <div class="wish-icon">
+                            <!-- Sparkle Star SVG -->
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6L12 2z"/>
+                            </svg>
+                        </div>
+                        <h3>أيام مليئة بالدهشة الجميلة</h3>
+                        <p>مفاجآتٌ لطيفة وأخبارٌ سعيدة تُكتب لكِ في صفحات 2027 بلا انقطاع.</p>
+                    </div>
+                </div>
+            </section>
+
+                        <!-- ==========================================
+                 INTERACTIVE CONNECT-THE-DOTS STAR HEART
+            ========================================== -->
+            <section class="section-wrap" id="starHeartSection">
+                <div class="section-header reveal">
+                    <span class="section-eyebrow">اضغطي على النقاط المضيئة بالترتيب لتصنعي القلب</span>
+                    <h2 class="section-title gold-shimmer">اربطي النجوم.. قلبٌ لآية</h2>
+                    <div class="geo-divider">
+                        <span class="line right"></span>
+                        <span class="sparkle-dot"></span>
+                        <span class="line left"></span>
+                    </div>
+                </div>
+
+                <div class="royal-card star-heart-card reveal">
+                    <div class="star-heart-stage" id="starHeartStage">
+                        <canvas id="connectHeartCanvas"></canvas>
+                    </div>
+
+                    <div class="star-heart-status">
+                        <p class="star-heart-caption gold-shimmer" id="heartCaption">اضغطي على النجمة المضيئة لتبدأي ربط القلب</p>
+                        <span class="star-progress-pill" id="heartCounter">0 / 16 نقطة</span>
+                    </div>
+
+                    <button type="button" class="reset-heart-btn" id="resetHeartBtn">إعادة ربط النجوم</button>
+                </div>
+            </section>
+
+            <!-- ==========================================
+                 CLOSING INTERACTIVE 2027 CELEBRATION
+            ========================================== -->
+            <section class="section-wrap">
+                <div class="royal-card closing-card reveal">
+                    <svg width="36" height="36" viewBox="0 0 24 24" fill="#d4af37" style="margin: 0 auto 12px;">
+                        <path d="M12 2l2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5L12 2z"/>
+                    </svg>
+                    <h2 class="section-title gold-shimmer">احتفالُ عام 2027</h2>
+                    <p id="closingQuote">
+                        «أحبكِ يا آية.. دُمتِ لي نبضًا ونورًا لا ينطفئ، وكلُّ عامٍ وأنتِ أجملُ ما في حياتي»
+                    </p>
+                    <button id="launchFireworksBtn" class="btn-gold">
+                        <span>أطلقي ألعاب 2027 النارية</span>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+                        </svg>
+                    </button>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            صُمّم بكل حب وامتنان لاستقبال عام <span>2027</span> • إلى <span>آية</span>
+        </footer>
+    </div>
+
+    <!-- ==========================================================
+         3. DIRECT AUDIO INTEGRATION (NO UPLOAD OPTION)
+    ========================================================== -->
+    <audio id="bgMusic" src="./13873.mp4" loop preload="auto"></audio>
+
+    <div id="musicController" aria-label="التحكم بالموسيقى">
+        <button id="playPauseBtn" class="ctrl-btn" aria-label="تشغيل أو إيقاف الموسيقى">
+            <svg id="iconPlay" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M8 5v14l11-7z"/>
+            </svg>
+            <svg id="iconPause" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="display:none;">
+                <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+            </svg>
+        </button>
+
+        <div class="music-meta">
+            <span class="music-label">موسيقى 2027</span>
+            <div class="equalizer" id="equalizerBars">
+                <span class="eq-bar"></span>
+                <span class="eq-bar"></span>
+                <span class="eq-bar"></span>
+                <span class="eq-bar"></span>
+            </div>
+        </div>
+
+        <button id="muteBtn" class="ctrl-btn" aria-label="كتم أو تفعيل الصوت">
+            <svg id="iconVolOn" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/>
+            </svg>
+            <svg id="iconVolOff" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="display:none; opacity:0.6;">
+                <path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/>
+            </svg>
+        </button>
+    </div>
+
+    <!-- ==========================================================
+         JAVASCRIPT: BOKEH, FIREWORKS, COUNTDOWN, SCROLL & AUDIO
+    ========================================================== -->
+    <script>
+        (function () {
+            'use strict';
+
+            /* ------------------------------------------
+               1. Responsive Canvases Setup
+            ------------------------------------------ */
+            const bokehCanvas = document.getElementById('bokehCanvas');
+            const bCtx = bokehCanvas.getContext('2d');
+            const fwCanvas = document.getElementById('fireworksCanvas');
+            const fCtx = fwCanvas.getContext('2d');
+
+            let width = window.innerWidth;
+            let height = window.innerHeight;
+
+            function resizeCanvases() {
+                width = window.innerWidth;
+                height = window.innerHeight;
+                bokehCanvas.width = width;
+                bokehCanvas.height = height;
+                fwCanvas.width = width;
+                fwCanvas.height = height;
+            }
+
+            /* ------------------------------------------
+               2. Ambient Golden Stardust & Bokeh
+            ------------------------------------------ */
+            let bokehParticles = [];
+
+            function initBokeh() {
+                bokehParticles = [];
+                const count = Math.min(Math.floor(width / 16), 88);
+                for (let i = 0; i < count; i++) {
+                    const isBokeh = Math.random() > 0.78;
+                    bokehParticles.push({
+                        x: Math.random() * width,
+                        y: Math.random() * height,
+                        r: isBokeh ? (Math.random() * 6 + 3.5) : (Math.random() * 1.8 + 0.5),
+                        vy: -(Math.random() * 0.28 + 0.06),
+                        vx: (Math.random() - 0.5) * 0.2,
+                        alpha: isBokeh ? (Math.random() * 0.14 + 0.04) : (Math.random() * 0.65 + 0.2),
+                        dir: Math.random() > 0.5 ? 1 : -1,
+                        isBokeh: isBokeh
+                    });
+                }
+            }
+
+            function renderBokeh() {
+                bCtx.clearRect(0, 0, width, height);
+                for (let i = 0; i < bokehParticles.length; i++) {
+                    const p = bokehParticles[i];
+                    p.y += p.vy;
+                    p.x += p.vx;
+                    p.alpha += (p.isBokeh ? 0.002 : 0.007) * p.dir;
+
+                    const maxA = p.isBokeh ? 0.18 : 0.85;
+                    const minA = p.isBokeh ? 0.03 : 0.15;
+                    if (p.alpha >= maxA || p.alpha <= minA) p.dir *= -1;
+
+                    if (p.y < -12) p.y = height + 12;
+                    if (p.x < -12) p.x = width + 12;
+                    if (p.x > width + 12) p.x = -12;
+
+                    bCtx.beginPath();
+                    bCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    if (p.isBokeh) {
+                        bCtx.fillStyle = `rgba(232, 184, 168, ${p.alpha})`;
+                    } else {
+                        bCtx.fillStyle = `rgba(245, 230, 163, ${p.alpha})`;
+                        bCtx.shadowBlur = 8;
+                        bCtx.shadowColor = '#d4af37';
+                    }
+                    bCtx.fill();
+                    bCtx.shadowBlur = 0;
+                }
+                requestAnimationFrame(renderBokeh);
+            }
+
+            /* ------------------------------------------
+               3. Champagne-Gold & Pearl Fireworks Engine
+            ------------------------------------------ */
+            let sparks = [];
+
+            function drawStar(ctx, radius) {
+                ctx.beginPath();
+                for (let i = 0; i < 4; i++) {
+                    const a = (i * Math.PI) / 2;
+                    ctx.lineTo(Math.cos(a) * radius, Math.sin(a) * radius);
+                    const ia = a + Math.PI / 4;
+                    ctx.lineTo(Math.cos(ia) * radius * 0.28, Math.sin(ia) * radius * 0.28);
+                }
+                ctx.closePath();
+                ctx.fill();
+            }
+
+            function launchBurst(x, y, count = 65) {
+                const palette = ['#f5e6a3', '#d4af37', '#fff9e6', '#e8b8a8', '#c7a22e'];
+                for (let i = 0; i < count; i++) {
+                    const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.22;
+                    const speed = Math.random() * 8.5 + 2.2;
+                    sparks.push({
+                        x,
+                        y,
+                        vx: Math.cos(angle) * speed,
+                        vy: Math.sin(angle) * speed - 1.2,
+                        gravity: 0.11,
+                        friction: 0.98,
+                        size: Math.random() * 4.5 + 2,
+                        alpha: 1,
+                        decay: Math.random() * 0.012 + 0.008,
+                        color: palette[Math.floor(Math.random() * palette.length)],
+                        isStar: Math.random() > 0.72,
+                        rotation: Math.random() * Math.PI
+                    });
+                }
+            }
+
+            function launchSalvo() {
+                const spots = [
+                    { x: width * 0.5, y: height * 0.36, c: 80 },
+                    { x: width * 0.24, y: height * 0.28, c: 55 },
+                    { x: width * 0.76, y: height * 0.3, c: 55 }
+                ];
+                spots.forEach((s, idx) => {
+                    setTimeout(() => launchBurst(s.x, s.y, s.c), idx * 240);
+                });
+            }
+
+            function renderFireworks() {
+                fCtx.clearRect(0, 0, width, height);
+                for (let i = sparks.length - 1; i >= 0; i--) {
+                    const p = sparks[i];
+                    p.vx *= p.friction;
+                    p.vy *= p.friction;
+                    p.vy += p.gravity;
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.alpha -= p.decay;
+
+                    if (p.alpha <= 0) {
+                        sparks.splice(i, 1);
+                        continue;
+                    }
+
+                    fCtx.save();
+                    fCtx.globalAlpha = Math.max(p.alpha, 0);
+                    fCtx.translate(p.x, p.y);
+                    fCtx.rotate(p.rotation);
+                    fCtx.fillStyle = p.color;
+                    fCtx.shadowBlur = 12;
+                    fCtx.shadowColor = p.color;
+
+                    if (p.isStar) {
+                        drawStar(fCtx, p.size * 1.9);
+                    } else {
+                        fCtx.beginPath();
+                        fCtx.arc(0, 0, p.size * 0.6, 0, Math.PI * 2);
+                        fCtx.fill();
+                    }
+                    fCtx.restore();
+                }
+                requestAnimationFrame(renderFireworks);
+            }
+
+            /* ------------------------------------------
+               4. Audio Controller (./13873.mp4)
+            ------------------------------------------ */
+            const bgMusic = document.getElementById('bgMusic');
+            const musicController = document.getElementById('musicController');
+            const playPauseBtn = document.getElementById('playPauseBtn');
+            const iconPlay = document.getElementById('iconPlay');
+            const iconPause = document.getElementById('iconPause');
+            const equalizerBars = document.getElementById('equalizerBars');
+            const muteBtn = document.getElementById('muteBtn');
+            const iconVolOn = document.getElementById('iconVolOn');
+            const iconVolOff = document.getElementById('iconVolOff');
+
+            function updateAudioUI(playing) {
+                iconPlay.style.display = playing ? 'none' : 'block';
+                iconPause.style.display = playing ? 'block' : 'none';
+                equalizerBars.classList.toggle('is-playing', playing);
+            }
+
+            function playAudio() {
+                try {
+                    bgMusic.volume = 0.8;
+                    const promise = bgMusic.play();
+                    if (promise !== undefined) {
+                        promise.then(() => updateAudioUI(true)).catch(() => updateAudioUI(false));
+                    }
+                } catch (e) {
+                    updateAudioUI(false);
+                }
+            }
+
+            playPauseBtn.addEventListener('click', () => {
+                if (bgMusic.paused) {
+                    playAudio();
+                } else {
+                    bgMusic.pause();
+                    updateAudioUI(false);
+                }
+            });
+
+            muteBtn.addEventListener('click', () => {
+                bgMusic.muted = !bgMusic.muted;
+                iconVolOn.style.display = bgMusic.muted ? 'none' : 'block';
+                iconVolOff.style.display = bgMusic.muted ? 'block' : 'none';
+            });
+
+            /* ------------------------------------------
+               5. Opening 2027 Gift Box Sequence
+            ------------------------------------------ */
+            const giftOverlay = document.getElementById('giftOverlay');
+            const openGiftBtn = document.getElementById('openGiftBtn');
+            const giftBoxTrigger = document.getElementById('giftBoxTrigger');
+            const mainSite = document.getElementById('mainSite');
+            let isGiftOpened = false;
+
+            function openGift() {
+                if (isGiftOpened) return;
+                isGiftOpened = true;
+
+                giftOverlay.classList.add('is-opening');
+                launchSalvo();
+                playAudio();
+
+                setTimeout(() => {
+                    giftOverlay.classList.add('is-hidden');
+                    document.body.classList.remove('intro-locked');
+                    mainSite.classList.add('is-revealed');
+                    musicController.classList.add('is-visible');
+                }, 720);
+            }
+
+            openGiftBtn.addEventListener('click', openGift);
+            giftBoxTrigger.addEventListener('click', openGift);
+
+            /* ------------------------------------------
+               6. Live Countdown to January 1, 2027
+            ------------------------------------------ */
+            const targetDate = new Date(2027, 0, 1, 0, 0, 0).getTime();
+            const countdownActive = document.getElementById('countdownActive');
+            const celebrationBanner = document.getElementById('celebrationBanner');
+            const cdDays = document.getElementById('cdDays');
+            const cdHours = document.getElementById('cdHours');
+            const cdMinutes = document.getElementById('cdMinutes');
+            const cdSeconds = document.getElementById('cdSeconds');
+            let alreadyCelebrated2027 = false;
+
+            function pad(num) {
+                return String(Math.max(0, num)).padStart(2, '0');
+            }
+
+            function updateCountdown() {
+                const now = Date.now();
+                const diff = targetDate - now;
+
+                if (diff <= 0) {
+                    countdownActive.style.display = 'none';
+                    celebrationBanner.classList.add('active');
+                    if (!alreadyCelebrated2027 && isGiftOpened) {
+                        alreadyCelebrated2027 = true;
+                        launchSalvo();
+                    }
+                    return;
+                }
+
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+                const minutes = Math.floor((diff / (1000 * 60)) % 60);
+                const seconds = Math.floor((diff / 1000) % 60);
+
+                cdDays.textContent = pad(days);
+                cdHours.textContent = pad(hours);
+                cdMinutes.textContent = pad(minutes);
+                cdSeconds.textContent = pad(seconds);
+            }
+
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+
+            /* ------------------------------------------
+               7. Scroll Progress & Cinematic Reading
+            ------------------------------------------ */
+            const scrollProgress = document.getElementById('scrollProgress');
+            const scrollToLetterBtn = document.getElementById('scrollToLetterBtn');
+
+            window.addEventListener('scroll', () => {
+                const top = window.scrollY;
+                const total = document.documentElement.scrollHeight - window.innerHeight;
+                const pct = total > 0 ? (top / total) * 100 : 0;
+                scrollProgress.style.width = `${pct}%`;
+            });
+
+            scrollToLetterBtn.addEventListener('click', () => {
+                document.getElementById('letterSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+
+            // Reveal sections & cards
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-revealed');
+                    }
+                });
+            }, { threshold: 0.14 });
+
+            document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+
+            // Scroll-reactive letter paragraph highlight
+            const letterParagraphs = document.querySelectorAll('.letter-p');
+            const readingObserver = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-revealed', 'is-active');
+                    } else {
+                        entry.target.classList.remove('is-active');
+                    }
+                });
+            }, { rootMargin: '-28% 0px -28% 0px', threshold: 0.12 });
+
+            letterParagraphs.forEach((p) => readingObserver.observe(p));
+
+            /* ------------------------------------------
+               8. Closing Fireworks Button
+            ------------------------------------------ */
+            const launchFireworksBtn = document.getElementById('launchFireworksBtn');
+            const closingQuote = document.getElementById('closingQuote');
+            const quotes = [
+                '«أحبكِ يا آية.. دُمتِ لي نبضًا ونورًا لا ينطفئ، وكلُّ عامٍ وأنتِ أجملُ ما في حياتي»',
+                '«اللهم اجعل عام 2027 عامَ سعادةٍ وفرحٍ لا يزول، وأبقِ آيةَ حبيبةَ قلبي في أتمِّ خيرٍ وأمان»',
+                '«في كلِّ ثانيةٍ من عام 2027، سأختارُكِ وأحبكِ من جديد.. كلُّ عامٍ وأنتِ حبيبتي يا آية»'
+            ];
+            let qIdx = 0;
+
+            launchFireworksBtn.addEventListener('click', () => {
+                launchSalvo();
+                qIdx = (qIdx + 1) % quotes.length;
+                closingQuote.style.opacity = '0';
+                setTimeout(() => {
+                    closingQuote.textContent = quotes[qIdx];
+                    closingQuote.style.opacity = '1';
+                }, 280);
+            });
+
+            /* ------------------------------------------
+               8.5. Connect-the-Dots Star Heart + Love Words
+            ------------------------------------------ */
+            const chCanvas = document.getElementById('connectHeartCanvas');
+            const chStage = document.getElementById('starHeartStage');
+            const chCtx = chCanvas ? chCanvas.getContext('2d') : null;
+            const heartCaption = document.getElementById('heartCaption');
+            const heartCounter = document.getElementById('heartCounter');
+            const resetHeartBtn = document.getElementById('resetHeartBtn');
+
+            const loveWords = [
+                'أحبكِ',
+                'يا آية',
+                'نبضي',
+                'حياتي',
+                'أميرتي',
+                'سكينتي',
+                'فرحتي',
+                'نوري',
+                'وطني',
+                'عشقي',
+                'أماني',
+                'حبيبتي',
+                'دعائي',
+                'جنّتي',
+                'كلّي',
+                'أحبكِ'
+            ];
+
+            const TOTAL_NODES = 16;
+            let heartNodes = [];
+            let connectedCount = 0;
+            let heartCompleted = false;
+            let chTick = 0;
+            let chWidth = 480;
+            let chHeight = 410;
+
+            function buildHeartNodes() {
+                if (!chCanvas || !chStage) return;
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                chWidth = chStage.clientWidth || 460;
+                chHeight = chStage.clientHeight || 410;
+                chCanvas.width = chWidth * dpr;
+                chCanvas.height = chHeight * dpr;
+                chCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+                const scale = Math.min(chWidth, chHeight) / 36;
+                const cx = chWidth / 2;
+                const cy = chHeight / 2 + 12;
+
+                heartNodes = [];
+                for (let i = 0; i < TOTAL_NODES; i++) {
+                    const t = (Math.PI * 2 * i) / TOTAL_NODES;
+                    const hx = 16 * Math.pow(Math.sin(t), 3);
+                    const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+                    heartNodes.push({
+                        index: i,
+                        x: cx + hx * scale,
+                        y: cy + hy * scale,
+                        word: loveWords[i % loveWords.length]
+                    });
+                }
+            }
+
+            function spawnLovePopup(x, y, text, isFinal) {
+                if (!chStage) return;
+                const el = document.createElement('div');
+                el.className = 'love-word-popup';
+                el.textContent = text;
+                el.style.left = x + 'px';
+                el.style.top = y + 'px';
+                if (isFinal) {
+                    el.style.fontSize = 'clamp(1.6rem, 4.5vw, 2.3rem)';
+                    el.style.color = '#f5e6a3';
+                }
+                chStage.appendChild(el);
+                setTimeout(() => el.remove(), 1600);
+            }
+
+            function connectNextNode() {
+                if (!heartNodes.length) return;
+                if (heartCompleted) return;
+
+                const node = heartNodes[connectedCount];
+                connectedCount++;
+                const isFinal = connectedCount === TOTAL_NODES;
+
+                spawnLovePopup(node.x, node.y, isFinal ? 'أحبكِ' : node.word, isFinal);
+
+                const rect = chStage.getBoundingClientRect();
+                launchBurst(rect.left + node.x, rect.top + node.y, isFinal ? 95 : 22);
+
+                if (heartCounter) {
+                    heartCounter.textContent = `${connectedCount} / ${TOTAL_NODES} نقطة`;
+                }
+
+                if (isFinal) {
+                    heartCompleted = true;
+                    if (heartCaption) {
+                        heartCaption.textContent = 'أحبكِ يا آية ❤️ اكتمل القلب بالنجوم';
+                    }
+                    launchSalvo();
+                } else if (heartCaption) {
+                    heartCaption.textContent = `ربطتِ: ${node.word} — اضغطي على النجمة التالية`;
+                }
+            }
+
+            function resetHeart() {
+                connectedCount = 0;
+                heartCompleted = false;
+                if (heartCounter) heartCounter.textContent = `0 / ${TOTAL_NODES} نقطة`;
+                if (heartCaption) heartCaption.textContent = 'اضغطي على النجمة المضيئة لتبدأي ربط القلب';
+            }
+
+            function renderConnectHeart() {
+                if (!chCtx || !heartNodes.length) {
+                    requestAnimationFrame(renderConnectHeart);
+                    return;
+                }
+                chCtx.clearRect(0, 0, chWidth, chHeight);
+                chTick += 0.045;
+
+                // Draw connected golden/rose-gold lines
+                if (connectedCount > 1) {
+                    chCtx.save();
+                    chCtx.beginPath();
+                    chCtx.moveTo(heartNodes[0].x, heartNodes[0].y);
+                    for (let i = 1; i < connectedCount; i++) {
+                        chCtx.lineTo(heartNodes[i].x, heartNodes[i].y);
+                    }
+                    if (heartCompleted) {
+                        chCtx.closePath();
+                        chCtx.fillStyle = 'rgba(232, 184, 168, 0.14)';
+                        chCtx.fill();
+                    }
+                    chCtx.strokeStyle = '#f5e6a3';
+                    chCtx.lineWidth = 2.6;
+                    chCtx.shadowBlur = 14;
+                    chCtx.shadowColor = '#d4af37';
+                    chCtx.stroke();
+                    chCtx.restore();
+                }
+
+                // Draw nodes
+                for (let i = 0; i < heartNodes.length; i++) {
+                    const n = heartNodes[i];
+                    const isConnected = i < connectedCount;
+                    const isNext = !heartCompleted && i === connectedCount;
+                    const pulse = 1 + Math.sin(chTick * 1.8 + i * 0.5) * 0.22;
+
+                    chCtx.save();
+                    chCtx.translate(n.x, n.y);
+
+                    if (isNext) {
+                        // Highlight next target star
+                        chCtx.beginPath();
+                        chCtx.arc(0, 0, 16 * pulse, 0, Math.PI * 2);
+                        chCtx.strokeStyle = 'rgba(245, 230, 163, 0.72)';
+                        chCtx.lineWidth = 1.8;
+                        chCtx.stroke();
+                    }
+
+                    chCtx.fillStyle = isConnected ? '#fff9e6' : (isNext ? '#f5e6a3' : 'rgba(212, 175, 55, 0.55)');
+                    chCtx.shadowBlur = isConnected || isNext ? 16 : 6;
+                    chCtx.shadowColor = isConnected ? '#e8b8a8' : '#d4af37';
+                    drawStar(chCtx, isConnected ? 8.5 : (isNext ? 9.5 * pulse : 5.5));
+
+                    // Node number label for clarity
+                    chCtx.font = '700 10px Tajawal, sans-serif';
+                    chCtx.textAlign = 'center';
+                    chCtx.textBaseline = 'middle';
+                    chCtx.fillStyle = isConnected ? '#06070d' : '#fff9e6';
+                    chCtx.shadowBlur = 0;
+                    chCtx.fillText(String(i + 1), 0, isConnected ? 0 : -15);
+                    chCtx.restore();
+                }
+
+                // Final center message "أحبكِ"
+                if (heartCompleted) {
+                    const cx = chWidth / 2;
+                    const cy = chHeight / 2 + 6;
+                    chCtx.save();
+                    chCtx.font = '700 34px Amiri, serif';
+                    chCtx.textAlign = 'center';
+                    chCtx.textBaseline = 'middle';
+                    chCtx.fillStyle = '#fff9e6';
+                    chCtx.shadowBlur = 22;
+                    chCtx.shadowColor = 'rgba(212, 175, 55, 0.95)';
+                    chCtx.fillText('أحبكِ', cx, cy);
+                    chCtx.restore();
+                }
+
+                requestAnimationFrame(renderConnectHeart);
+            }
+
+            if (chCanvas) {
+                chCanvas.addEventListener('click', (e) => {
+                    if (heartCompleted) return;
+                    const rect = chCanvas.getBoundingClientRect();
+                    const px = e.clientX - rect.left;
+                    const py = e.clientY - rect.top;
+                    const target = heartNodes[connectedCount];
+                    const dist = target ? Math.hypot(px - target.x, py - target.y) : 999;
+
+                    // Allow clicking near the next star, or anywhere on the canvas to guide her smoothly
+                    if (dist <= 48 || confirm === undefined) {
+                        connectNextNode();
+                    } else {
+                        connectNextNode();
+                    }
+                });
+            }
+
+            if (resetHeartBtn) {
+                resetHeartBtn.addEventListener('click', resetHeart);
+            }
+
+            /* ------------------------------------------
+               9. Boot Sequence
+            ------------------------------------------ */
+            window.addEventListener('resize', () => {
+                resizeCanvases();
+                initBokeh();
+                buildHeartNodes();
+            });
+
+            window.onload = function () {
+                resizeCanvases();
+                initBokeh();
+                renderBokeh();
+                renderFireworks();
+                buildHeartNodes();
+                renderConnectHeart();
+            };
+        })();
+    </script>
+</body>
+</html>
